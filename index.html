@@ -161,8 +161,9 @@ section.first{padding-top:28px;border-top:0}
 table{border-collapse:collapse;width:100%}
 .codes td{padding:10px 0;border-top:1px solid var(--line-soft);vertical-align:top}
 .codes td:first-child{width:8.5em;padding-right:16px;word-spacing:-.35em;font-family:var(--mono);font-weight:700;color:var(--blue-2);font-feature-settings:"tnum" 1,"zero" 1}
-.when{list-style:none;margin:0 0 10px;padding:12px 16px;background:var(--accent-soft);border-radius:var(--r-md);display:flex;flex-wrap:wrap;gap:4px 28px}
-.when b{font-weight:700}
+.grp .body>p.when{background:var(--accent-soft)}
+.when b,.rw b{font-weight:700}
+.rw{display:block;margin-top:4px;font-size:16px;color:var(--ink-2)}
 .loose{margin-top:18px;display:grid;gap:10px}
 .loose p{color:var(--ink-2)}
 .loose .mono{font-weight:700;color:var(--blue-2)}
@@ -327,7 +328,7 @@ footer .sign{margin-top:6px}
 
 <section id="codes"><div class="wrap">
   <div class="sh"><h2>Коды с&nbsp;<em>особыми сроками</em></h2>
-    <p>У&nbsp;этих исследований свои сроки, общая дата по&nbsp;городу для них не&nbsp;действует. Для всех остальных кодов последний день забора&nbsp;— последний выезд курьера в&nbsp;вашем городе.</p></div>
+    <p>У&nbsp;этих исследований свой последний день забора. Для всех остальных, в&nbsp;том числе НИПТ и&nbsp;ПГТ, которых нет в&nbsp;списках, последний день забора&nbsp;— последний выезд курьера в&nbsp;вашем городе.</p></div>
   <div id="groups"></div>
   <div class="loose" id="loose"></div>
 </div></section>
@@ -434,15 +435,40 @@ function placeCard(p) {
   return '<div class="card"><h3>' + nb(p.name) + '</h3><p class="note">' + nb(p.text) + "</p>" + (o ? officeBlock(o) : "") + "</div>";
 }
 // исследование из списков «с особыми сроками»
-function testCard(codes, name, g, city) {
-  var stop = g.tone === "stop";
+// срок строки: поля строки (третий элемент) поверх полей группы
+function whenOf(g, r) {
+  var x = r[2] || {};
+  return { last: x.last || g.last, resume: x.resume || g.resume };
+}
+function whenText(w) {
+  return "Последний день забора: <b>" + w.last + "&nbsp;декабря</b>. Приём возобновится: <b>" + (w.resume ? nb(w.resume) : "уточните у&nbsp;менеджера") + "</b>.";
+}
+// строка сроков над таблицей группы и под отдельными кодами
+function perRowResume(g) { return g.rows.some(function (r) { return r[2] && r[2].resume; }); }
+function groupWhen(g) {
+  if (!g.last) return "";
+  return '<p class="when">' + (perRowResume(g) ? "Последний день забора: <b>" + g.last + "&nbsp;декабря</b>." : whenText(g)) + "</p>";
+}
+function rowWhen(g, r) {
+  var x = r[2] || {}, w = whenOf(g, r);
+  if (!g.last) return x.last ? whenText(w) : "";
+  if (!perRowResume(g)) return "";
+  return "Приём возобновится: <b>" + (x.resume ? nb(x.resume) : "уточните у&nbsp;менеджера") + "</b>.";
+}
+function testCard(codes, name, g, w, city) {
+  var stop = g.tone === "stop", h = "";
+  if (w.last) {
+    var eff = city ? Math.min(w.last, city.day) : w.last;
+    h = '<div class="facts"><div class="fact"><span>Последний день забора' + (city ? " в&nbsp;городе " + nb(city.name) : "") + "</span><b>" + dateHtml(eff, "декабря") + "</b></div>" +
+      '<div class="fact"><span>Приём возобновится</span><b>' + (w.resume ? datePhrase(w.resume) : "уточните у&nbsp;менеджера") + "</b></div></div>" +
+      (city && city.day < w.last ? "<p>Раньше срока исследования: " + city.day + "&nbsp;декабря&nbsp;— последний выезд курьера в&nbsp;этом городе.</p>" : "") +
+      (city && city.day > w.last ? "<p>Общая дата по&nbsp;городу (" + city.day + "&nbsp;декабря) для&nbsp;этого исследования не&nbsp;действует.</p>" : "");
+  }
   return '<div class="card' + (stop ? " stop" : "") + '"><div class="codehead"><span class="mono">' + esc(codes) + "</span></div>" +
     (name ? '<p style="font-weight:600;font-size:19px;line-height:1.35">' + nb(name) + "</p>" : "") +
-    (g.title ? '<p class="label' + (stop ? " stop" : "") + '">' + nb(g.title) + "</p>" : "") +
-    (g.dates ? '<div class="facts">' + g.dates.map(function (d) { return '<div class="fact"><span>' + nb(d[0]) + "</span><b>" + datePhrase(d[1]) + "</b></div>"; }).join("") + "</div>" : "") +
-    (g.note ? '<p class="note verdict"' + (g.title ? "" : ' style="margin-top:12px"') + ">" + nb(g.note) + "</p>" : "") +
-    (city ? '<p style="margin-top:12px">Общая дата по&nbsp;городу ' + nb(city.name) + " (" + city.day + "&nbsp;декабря) для&nbsp;этого исследования не&nbsp;действует.</p>" : "") +
-    (g.dates ? "" : callBtn()) + "</div>";
+    (g.title ? '<p class="label' + (stop ? " stop" : "") + '">' + nb(g.title) + "</p>" : "") + h +
+    (g.note ? '<p class="note" style="margin-top:12px">' + nb(g.note) + "</p>" : "") +
+    (w.last && w.resume ? "" : callBtn()) + "</div>";
 }
 function find(q) {
   var n = norm(q), out = [];
@@ -509,8 +535,8 @@ function update() {
   var c = S.city, t = S.test, city = c && c.city, h = "";
   try { if (c && c.name) localStorage.setItem("ng-city", c.name); else if (!$("city").value) localStorage.removeItem("ng-city"); } catch (e) { /* приватный режим: город просто не запомнится */ }
   if (t && (t.row || t.hits)) {
-    h = t.row ? testCard(t.row.codes, t.row.name, t.row.g, city)
-      : t.hits.map(function (x) { return testCard(t.code, x.name, x.g, city); }).join("");
+    h = t.row ? testCard(t.row.codes, t.row.name, t.row.g, t.row.w, city)
+      : t.hits.map(function (x) { return testCard(t.code, x.name, x.g, x.w, city); }).join("");
   } else if (city) {
     h = cityCard(city, t && t.code ? '<p class="tag">Код <span class="mono">' + esc(t.code) + "</span>&nbsp;— общий срок по&nbsp;городу</p>" : "");
   } else if (c && c.place) {
@@ -539,8 +565,9 @@ function build() {
   D.codes.forEach(function (g) {
     var n = 0;
     g.rows.forEach(function (r) {
-      expand(r[0]).forEach(function (c) { (CODES[c] = CODES[c] || []).push({ g: g, name: r[1] }); n++; });
-      if (r[1]) ROWS.push({ codes: r[0], name: r[1], g: g, key: norm(r[1] + " " + (g.title || "")) });
+      var w = whenOf(g, r);
+      expand(r[0]).forEach(function (c) { (CODES[c] = CODES[c] || []).push({ g: g, name: r[1], w: w }); n++; });
+      if (r[1]) ROWS.push({ codes: r[0], name: r[1], g: g, w: w, key: norm(r[1] + " " + (g.title || "")) });
     });
     if (!g.title) {
       loose += "<p>" + nb(g.note).replace(/(\d+(?:–\d+)?)/g, '<span class="mono">$1</span>') + "</p>";
@@ -548,9 +575,10 @@ function build() {
     }
     groups += '<details class="grp' + (g.tone === "stop" ? " stop" : "") + '"><summary><h3>' + nb(g.title) + '</h3><span class="count">' + n + "&nbsp;" + plural(n, ["код", "кода", "кодов"]) +
       '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
-      '<div class="body">' + (g.dates ? '<ul class="when">' + g.dates.map(function (d) { return "<li>" + nb(d[0]) + ": <b>" + nb(d[1]) + "</b></li>"; }).join("") + "</ul>" : "") +
-      (g.note ? "<p>" + nb(g.note) + "</p>" : "") + '<table class="codes"><tbody>' + g.rows.map(function (r) {
-        return "<tr><td>" + esc(r[0]).replace(/, /g, ",&#8203; ") + "</td><td>" + nb(r[1]) + "</td></tr>";
+      '<div class="body">' + groupWhen(g) + (g.note ? "<p>" + nb(g.note) + "</p>" : "") + '<table class="codes"><tbody>' + g.rows.map(function (r) {
+        var own = rowWhen(g, r), w = whenOf(g, r);
+        own = own ? '<small class="rw">' + own + "</small>" : "";
+        return "<tr><td>" + esc(r[0]).replace(/, /g, ",&#8203; ") + "</td><td>" + nb(r[1]) + own + "</td></tr>";
       }).join("") + "</tbody></table></div></details>";
   });
   $("groups").innerHTML = groups;
