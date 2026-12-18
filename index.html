@@ -1,0 +1,644 @@
+<!--
+  © Варвара Юхина, дизайн-система лендингов Геномед (макет «Приём биоматериала в праздники 2026–2027», сайт для партнёров).
+  Дата создания: 2026-12-18. Все права на макет и дизайн-систему принадлежат автору;
+  использование без письменного разрешения автора не допускается.
+  Все даты и тексты — в data.json рядом. Как поменять дату — README.md.
+-->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Геномед — приём биоматериала в праздники 2026–2027</title>
+<meta name="description" content="Последний выезд курьера по городам, особые сроки по кодам исследований, график медицинских офисов и клиентского сервиса Геномед на декабрь 2026 — январь 2027.">
+<meta property="og:title" content="Геномед — приём биоматериала в праздники 2026–2027">
+<meta property="og:description" content="Последний выезд курьера в вашем городе, особые сроки по кодам, офисы и доставка. Страница обновляется в режиме реального времени.">
+<meta name="theme-color" content="#0A2540">
+<link rel="preload" href="fonts/Mont-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Mont-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Montserrat;src:url(fonts/Mont-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/Mont-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/Mont-700.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:Gilroy;src:local("Gilroy-Bold"),local("Gilroy Bold");font-weight:700 800}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JBM-400.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/JBM-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
+
+:root{
+  --bg:#F4F8FE;--bg-card:#FFFFFF;--bg-deep:#0A2540;--bg-deep-2:#102A4C;
+  --ink:#0A2540;--ink-2:#2E4A6B;
+  --line:#D8E4F2;--line-soft:#ECF2FB;
+  --blue:#0057FF;--blue-2:#0046CC;--cyan:#00C2FF;--cyan-soft:#B8ECFF;--accent-soft:#E6F0FF;
+  --stop:#D2453E;--stop-soft:#FDEBEA;--stop-ink:#8E2420;
+  --on-deep:#DCE8F5;--on-deep-accent:#5FDBFF;
+  --shadow-sm:0 1px 2px rgba(10,37,64,.04),0 2px 8px rgba(10,37,64,.04);
+  --shadow-md:0 8px 24px rgba(10,37,64,.08);
+  --shadow-lg:0 24px 64px rgba(10,37,64,.16);
+  --r-sm:8px;--r-md:16px;--r-lg:24px;--r-xl:32px;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --display:"Gilroy","Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --pad:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 "Montserrat",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  caret-color:var(--blue);-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+::selection{background:var(--cyan-soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+a{color:var(--blue-2);text-underline-offset:.2em;text-decoration-thickness:1.5px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.08;text-wrap:balance;margin:0}
+h1 em,h2 em{font-style:normal;color:var(--blue)}
+p{margin:0;text-wrap:pretty}
+.mono{font-family:var(--mono);font-feature-settings:"tnum" 1,"zero" 1;letter-spacing:-.01em}
+.nw{white-space:nowrap}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* шапка */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;padding-block:8px}
+.top img{display:block;height:44px;width:auto}
+.top a.tel{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.top a.tel:hover{color:var(--blue)}
+
+/* первый экран */
+.hero{position:relative;background:var(--bg-deep);color:#fff;overflow:hidden;isolation:isolate;padding-bottom:40px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:radial-gradient(ellipse at top right,rgba(0,194,255,.18),transparent 60%),radial-gradient(ellipse at bottom left,rgba(0,87,255,.26),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:url(img/snow.svg) right bottom/720px auto no-repeat;pointer-events:none}
+.garland{display:block;width:100%;height:76px;object-fit:cover;object-position:center top;pointer-events:none}
+.hero h1{font-size:clamp(34px,8.6vw,64px);margin-top:0;max-width:14ch}
+.hero h1 em{color:var(--on-deep-accent)}
+.period{margin-top:10px;font-weight:600;color:var(--on-deep)}
+.lead{margin-top:22px;color:var(--on-deep);max-width:62ch}
+.search{margin-top:24px}
+.fields{display:grid;gap:18px;max-width:640px}
+.step label{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;line-height:1.25;margin-bottom:10px}
+.step .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cyan);color:var(--ink);font-size:16px;font-weight:700;flex:none}
+.hint{margin-top:10px;font-size:16px;color:var(--on-deep);line-height:1.45}
+.step .sugg{margin-top:8px}
+.field{position:relative}
+.field svg{position:absolute;left:18px;top:50%;width:24px;height:24px;transform:translateY(-50%);color:var(--ink-2);pointer-events:none}
+.field input{width:100%;height:60px;border:2px solid transparent;border-radius:100px;padding:0 52px 0 54px;background:#fff;color:var(--ink);
+  font:600 18px/1 "Montserrat",sans-serif;box-shadow:var(--shadow-lg);-webkit-appearance:none;appearance:none}
+.field input::placeholder{color:#4A6382;font-weight:500;opacity:1}
+.field input:focus{outline:none;border-color:var(--cyan)}
+.field input:disabled{background:#E3EAF3}
+.field input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer;display:none;place-items:center}
+.clear svg{position:static;transform:none;width:22px;height:22px}
+.clear:hover{background:var(--accent-soft)}
+.field.has-v .clear{display:grid}
+.updated{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:16px;color:var(--on-deep)}
+.updated::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(0,194,255,.2)}
+@media (prefers-reduced-motion:no-preference){.updated::before{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(0,194,255,0)}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(184,236,255,.35);border-radius:100px;color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,border-color .2s}
+.jump a:hover{background:rgba(255,255,255,.08);border-color:var(--cyan)}
+
+/* результаты поиска */
+.res{margin-top:20px;max-width:640px;display:grid;gap:12px}
+.res:empty{display:none}
+.card{background:var(--bg-card);color:var(--ink);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-lg)}
+@media (prefers-reduced-motion:no-preference){.card{animation:rise .32s cubic-bezier(.16,1,.3,1)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.card h3{font-size:26px;margin-bottom:14px}
+.card .sub{font-size:16px;color:var(--ink-2);margin:-8px 0 14px}
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:14px}
+.fact{background:var(--bg);border-radius:var(--r-md);padding:12px 14px}
+.fact>span{display:block;font-size:16px;color:var(--ink-2);line-height:1.3}
+.fact b{display:block;margin-top:4px;font-size:19px;font-weight:600;line-height:1.1;white-space:nowrap}
+.fact b .mono{font-size:36px;font-weight:700;letter-spacing:-.04em}
+.card p+p,.card .note+p,.card p+.note{margin-top:10px}
+.note{background:var(--accent-soft);border-radius:var(--r-md);padding:12px 14px;color:var(--ink)}
+.card.stop{box-shadow:var(--shadow-lg),inset 0 0 0 2px var(--stop)}
+.card .label{font-weight:700;font-size:16px;color:var(--ink-2);margin:16px 0 6px}
+.card .label.stop{color:var(--stop-ink)}
+.codehead{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.codehead .mono{font-size:30px;font-weight:700;color:var(--blue-2)}
+.mini{width:100%;border-collapse:collapse;margin-top:4px}
+.mini td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.mini td+td{text-align:right;padding-left:12px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:100px;background:var(--bg-deep);color:#fff;font:700 16px/1 "Montserrat",sans-serif;cursor:pointer;margin-top:14px;text-decoration:none}
+.btn:hover{background:var(--blue-2)}
+.sugg{list-style:none;margin:0;padding:6px;background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+.sugg button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 14px;border:0;border-radius:var(--r-md);background:transparent;color:var(--ink);font:600 17px/1.25 "Montserrat",sans-serif;text-align:left;cursor:pointer}
+.sugg button:hover,.sugg button:focus-visible{background:var(--accent-soft)}
+.sugg .mono{font-weight:700;color:var(--blue-2);white-space:nowrap}
+.sugg .more{padding:10px 14px;color:var(--ink-2);font-size:16px}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--ink);font-weight:700;border-radius:100px;padding:4px 14px;margin:-4px 0 12px;font-size:16px}
+.tag .mono{color:var(--blue-2)}
+.verdict{font-size:18px;font-weight:700;line-height:1.4;margin-top:6px}
+.err{background:var(--stop-soft);color:var(--stop-ink);border-radius:var(--r-lg);padding:18px 20px;font-weight:600}
+
+/* секции */
+section{padding-block:48px}
+section+section{border-top:1px solid var(--line)}
+.sh{margin-bottom:22px}
+.sh h2{font-size:clamp(30px,6vw,46px)}
+.sh p{margin-top:12px;color:var(--ink-2);max-width:66ch}
+.urgent{display:flex;gap:16px;align-items:flex-start;background:var(--stop-soft);border-radius:var(--r-lg);padding:22px}
+.urgent svg{flex:none;width:30px;height:30px;color:var(--stop)}
+.urgent h2{font-size:24px;color:var(--stop-ink);letter-spacing:-.02em}
+.urgent p{margin-top:8px}
+section.first{padding-top:28px;border-top:0}
+
+/* коды */
+.grp{border-top:1px solid var(--line)}
+.grp:last-of-type{border-bottom:1px solid var(--line)}
+.grp summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 0;cursor:pointer;min-height:64px}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary h3{flex:1;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.grp.stop summary h3{color:var(--stop-ink)}
+.count{flex:none;font-variant-numeric:tabular-nums;font-weight:700;font-size:16px;color:var(--ink-2);background:var(--line-soft);border-radius:100px;padding:4px 12px;white-space:nowrap}
+.chev{flex:none;width:24px;height:24px;color:var(--ink-2);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.grp[open] .chev{transform:rotate(180deg)}
+.grp summary:hover h3{color:var(--blue-2)}
+.grp .body{padding:0 0 22px}
+.grp .body>p{color:var(--ink);background:var(--accent-soft);border-radius:var(--r-md);padding:12px 16px;margin-bottom:10px;max-width:70ch}
+table{border-collapse:collapse;width:100%}
+.codes td{padding:10px 0;border-top:1px solid var(--line-soft);vertical-align:top}
+.codes td:first-child{width:8.5em;padding-right:16px;word-spacing:-.35em;font-family:var(--mono);font-weight:700;color:var(--blue-2);font-feature-settings:"tnum" 1,"zero" 1}
+.when{list-style:none;margin:0 0 10px;padding:12px 16px;background:var(--accent-soft);border-radius:var(--r-md);display:flex;flex-wrap:wrap;gap:4px 28px}
+.when b{font-weight:700}
+.loose{margin-top:18px;display:grid;gap:10px}
+.loose p{color:var(--ink-2)}
+.loose .mono{font-weight:700;color:var(--blue-2)}
+
+/* офисы */
+.note-line{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 18px;margin-bottom:18px}
+.off th{text-align:left;font-size:16px;font-weight:700;color:var(--ink-2);padding:0 12px 10px 0;vertical-align:bottom}
+.off td{padding:14px 12px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+.off td:first-child{font-weight:700}
+.off .t{font-family:var(--mono);font-weight:700;font-feature-settings:"tnum" 1,"zero" 1;white-space:nowrap}
+.off .u{color:var(--ink-2)}
+.closed{display:inline-block;background:var(--stop-soft);color:var(--stop-ink);font-weight:700;border-radius:100px;padding:2px 12px;font-size:16px}
+.off .ml{display:block}
+.after{margin-top:16px;color:var(--ink-2)}
+.genetics{display:flex;gap:14px;align-items:center;margin-top:20px;background:var(--accent-soft);border-radius:var(--r-md);padding:16px 18px;font-weight:600}
+.genetics svg{flex:none;width:28px;height:28px;color:var(--blue-2)}
+.pick h3{font-size:22px;margin:36px 0 14px;letter-spacing:-.02em}
+.days{display:grid;gap:0;list-style:none;margin:0;padding:0}
+.days li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.days .d{font-weight:600}
+.days .d .mono{font-size:30px;font-weight:700;color:var(--blue-2);line-height:1;letter-spacing:-.04em}
+.pick .after{margin-top:8px}
+
+/* курьеры */
+.ways{display:grid;gap:0}
+.ways>div{padding:18px 0;border-top:1px solid var(--line)}
+.ways h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.ways p{color:var(--ink-2)}
+.dark{position:relative;overflow:hidden;margin-top:24px;background:var(--bg-deep);color:#fff;border-radius:var(--r-lg);padding:24px}
+.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at top right,rgba(0,194,255,.18),transparent 60%),radial-gradient(ellipse at bottom left,rgba(0,87,255,.24),transparent 60%);pointer-events:none}
+.dark>*{position:relative}
+.dark h3{font-size:22px;letter-spacing:-.02em}
+.dark p{margin-top:8px;color:var(--on-deep)}
+
+/* клиентский сервис */
+.svc{margin:0;display:grid;gap:0;max-width:640px}
+.svc div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.svc dt{font-weight:700}
+.svc dd{margin:0}
+.svc .mono{font-weight:700}
+
+/* все города */
+.all summary{list-style:none;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:100px;background:#fff;border:1px solid var(--line);font-weight:700;cursor:pointer;box-shadow:var(--shadow-sm)}
+.all summary::-webkit-details-marker{display:none}
+.all summary:hover{border-color:var(--blue)}
+.all .chev{transition:transform .25s}
+.all[open] .chev{transform:rotate(180deg)}
+.bydate{margin-top:20px}
+.bydate>div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.bydate h3{font-size:18px;letter-spacing:-.01em;font-family:"Montserrat",sans-serif;font-weight:600;line-height:1.3}
+.bydate h3 .mono{font-size:26px;font-weight:700;color:var(--blue-2);letter-spacing:-.04em}
+.bydate p{color:var(--ink)}
+.bydate small{display:block;margin-top:6px;font-size:16px;color:var(--ink-2)}
+
+/* подвал */
+.thin{display:block;width:100%;height:46px;object-fit:cover;margin-top:8px}
+footer{background:var(--bg-deep);color:var(--on-deep);padding:40px 0 calc(32px + env(safe-area-inset-bottom))}
+footer h2{font-size:28px;color:#fff;letter-spacing:-.02em}
+footer h2 em{font-style:normal;color:var(--on-deep-accent)}
+footer .sign{margin-top:6px}
+.contacts{display:grid;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.contacts a{color:#fff;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:12px;min-height:44px}
+.contacts a:hover{color:var(--on-deep-accent)}
+.contacts svg{width:22px;height:22px;color:var(--on-deep-accent);flex:none}
+.contacts .mono{font-size:19px;font-weight:700}
+.legal{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:16px;color:#B9C9DC}
+
+@media (min-width:720px){
+  :root{--pad:32px}
+  .top img{height:56px}
+  .top a.tel{font-size:18px}
+  .garland{height:124px;margin-bottom:12px}
+  .hero h1{max-width:20ch}
+  .hero{padding-bottom:56px}
+  .card{padding:26px 28px}
+  section{padding-block:64px}
+  .urgent{padding:26px 30px}
+  .ways{grid-template-columns:1fr 1fr;column-gap:40px}
+  .fields,.res{max-width:880px}
+  .fields{grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .days{grid-template-columns:repeat(3,1fr);column-gap:28px}
+  .days li{grid-template-columns:1fr;gap:6px}
+  .contacts{grid-auto-flow:column;justify-content:start;gap:12px 36px}
+  .dark{padding:28px 32px}
+}
+@media (max-width:719px){
+  .off thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .off tr{display:block;border-top:1px solid var(--line);padding:14px 0}
+  .off td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border:0;padding:5px 0}
+  .off td::before{content:attr(data-label);color:var(--ink-2);font-weight:500;flex:none}
+  .off td:first-child{display:block;font-size:19px;padding-bottom:6px}
+  .off td:first-child::before{content:none}
+  .off td>span:not(.closed){text-align:right}
+}
+@media (min-width:560px){.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:719px){.codes td:first-child{width:6.8em}}
+@media (max-width:380px){
+  .codes td:first-child{width:6.6em}
+}
+@media print{.hero::after,.garland,.thin,.jump,.search{display:none}.hero{background:#fff;color:var(--ink)}.grp .body{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="https://genomed.ru/" aria-label="Геномед — на главную сайта"><img src="img/genomed-logo.svg" alt="Геномед" width="184" height="93"></a>
+    <a class="tel" id="topTel" href="tel:+78003334538">+7 800 333-45-38</a>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <img class="garland" src="img/garland.svg" alt="" width="1440" height="124">
+  <div class="wrap">
+    <h1>Приём биоматериала <em>в&nbsp;праздники</em></h1>
+    <p class="period">Декабрь 2026&nbsp;— январь 2027</p>
+    <div class="search" id="search">
+      <div class="fields">
+        <div class="step">
+          <label for="city"><span class="n mono">1</span>Ваш город</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <input id="city" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Загружаем график…" disabled aria-controls="citySugg res">
+            <button class="clear" type="button" aria-label="Очистить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <ul class="sugg" id="citySugg" hidden></ul>
+        </div>
+        <div class="step">
+          <label for="test"><span class="n mono">2</span>Исследование: код или название</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="test" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Загружаем график…" disabled aria-describedby="testHint" aria-controls="testSugg res">
+            <button class="clear" type="button" aria-label="Очистить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <ul class="sugg" id="testSugg" hidden></ul>
+          <p class="hint" id="testHint">Можно не заполнять. Если исследования нет в&nbsp;подсказках, для него действует общий срок по&nbsp;городу.</p>
+        </div>
+      </div>
+      <div class="res" id="res" aria-live="polite"></div>
+      <p class="updated" id="updated">Загружаем график…</p>
+    </div>
+    <p class="lead" id="lead"></p>
+    <nav aria-label="Разделы страницы">
+      <ul class="jump">
+        <li><a href="#codes">Коды с&nbsp;особыми сроками</a></li>
+        <li><a href="#offices">Медицинские офисы</a></li>
+        <li><a href="#courier">Курьерская служба</a></li>
+        <li><a href="#service">Клиентский сервис</a></li>
+        <li><a href="#cities">Все города</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<div id="content" hidden>
+<section class="first"><div class="wrap">
+  <div class="urgent">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    <div><h2 id="urgentTitle"></h2><p id="urgentText"></p></div>
+  </div>
+</div></section>
+
+<section id="codes"><div class="wrap">
+  <div class="sh"><h2>Коды с&nbsp;<em>особыми сроками</em></h2>
+    <p>У&nbsp;этих исследований свои сроки, общая дата по&nbsp;городу для них не&nbsp;действует. Для всех остальных кодов последний день забора&nbsp;— последний выезд курьера в&nbsp;вашем городе.</p></div>
+  <div id="groups"></div>
+  <div class="loose" id="loose"></div>
+</div></section>
+
+<section id="offices"><div class="wrap">
+  <div class="sh"><h2>Медицинские <em>офисы</em></h2></div>
+  <p class="note-line" id="officesNote"></p>
+  <table class="off"><thead><tr id="offHead"></tr></thead><tbody id="offBody"></tbody></table>
+  <p class="after" id="officesAfter"></p>
+  <p class="genetics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg><span id="genetics"></span></p>
+  <div class="pick"><h3 id="pickupsTitle"></h3><ul class="days" id="pickups"></ul><p class="after" id="pickupsNote"></p></div>
+</div></section>
+
+<section id="courier"><div class="wrap">
+  <div class="sh"><h2>Курьерская <em>служба</em></h2></div>
+  <div class="ways" id="ways"></div>
+  <div class="dark"><h3 id="labTitle"></h3><p id="labText"></p></div>
+</div></section>
+
+<section id="service"><div class="wrap">
+  <div class="sh"><h2 id="svcTitle"></h2></div>
+  <dl class="svc" id="svc"></dl>
+</div></section>
+
+<section id="cities"><div class="wrap">
+  <div class="sh"><h2>Последний выезд курьера <em>по&nbsp;городам</em></h2>
+    <p id="citiesLead"></p></div>
+  <details class="all"><summary><span id="allLabel"></span><svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div class="bydate" id="bydate"></div>
+  </details>
+</div></section>
+</div>
+</main>
+
+<img class="thin" src="img/garland-thin.svg" alt="" width="1440" height="46">
+<footer><div class="wrap">
+  <h2>С&nbsp;наступающим <em>Новым годом!</em></h2>
+  <p class="sign">Команда Геномед</p>
+  <ul class="contacts">
+    <li><a id="fTel" href="tel:+78003334538"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span class="mono" id="fTelText">+7 800 333-45-38</span></a></li>
+    <li><a id="fMail" href="mailto:office@genomed.ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span id="fMailText">office@genomed.ru</span></a></li>
+    <li><a id="fSite" href="https://genomed.ru/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><span id="fSiteText">www.genomed.ru</span></a></li>
+  </ul>
+  <p class="legal">ООО Геномед, лаборатория молекулярной патологии</p>
+</div></footer>
+
+<noscript><p class="wrap" style="padding-block:24px">Для поиска по городу и коду включите JavaScript в браузере.</p></noscript>
+
+<script>
+"use strict";
+var D, CODES = {}, PLACES = [], ROWS = [];
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+// неразрывные пробелы: после коротких предлогов, между числом и словом, перед тире
+function nb(s) {
+  var t = esc(s), re = /(^|[\s(«])(в|во|с|со|на|по|и|до|к|у|о|об|из|не|за|от|а|для|при)\s/gi;
+  t = t.replace(re, "$1$2\u00a0").replace(re, "$1$2\u00a0");
+  return t.replace(/(\d)\s(?=[а-яё])/gi, "$1\u00a0").replace(/\s—/g, "\u00a0—");
+}
+function norm(s) { return String(s).toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, " ").trim(); }
+function plural(n, f) { var a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; }
+function expand(s) {
+  var out = [];
+  String(s).split(",").forEach(function (p) {
+    p = p.trim(); if (!p) return;
+    var m = p.match(/^(\d+)\s*[–-]\s*(\d+)$/);
+    if (m) { for (var i = +m[1]; i <= +m[2]; i++) out.push(String(i)); } else out.push(p);
+  });
+  return out;
+}
+function dateHtml(day, month) { return '<span class="mono">' + day + "</span>\u00a0" + month; }
+// «с 20 декабря» -> с <big>20</big> декабря
+function datePhrase(s) { var m = String(s).match(/^(\D*?)(\d+)\s+(\S+)$/); return m ? nb(m[1]) + dateHtml(m[2], m[3]) : nb(s); }
+function dayParts(s) { var m = String(s).match(/^(\d+)\s+(.+)$/); return m ? dateHtml(m[1], m[2]) : nb(s); }
+function cellHtml(t) {
+  if (t === "Закрыто") return '<span class="closed">Закрыто</span>';
+  if (/^Обычный/.test(t)) return '<span class="u">' + nb(t) + "</span>";
+  return "<span>" + t.split("\n").map(function (x) {
+    return '<span class="ml">' + nb(x).replace(/(\d\d:\d\d–\d\d:\d\d)/g, '<span class="t">$1</span>') + "</span>";
+  }).join("") + "</span>";
+}
+function office(name) { return D.offices.rows.filter(function (r) { return norm(r.city) === norm(name); })[0]; }
+
+/* ---------- поиск ---------- */
+function officeBlock(o) {
+  return '<p class="label">Медицинский офис</p><table class="mini"><tbody>' +
+    D.offices.columns.map(function (c, i) { return "<tr><td>" + nb(c) + "</td><td>" + cellHtml(o.cells[i]) + "</td></tr>"; }).join("") +
+    '</tbody></table><p class="note" style="margin-top:12px">' + nb(D.offices.note) + "</p>";
+}
+var TEL = function () { return "tel:" + D.contacts.phone.replace(/[^\d+]/g, ""); };
+function callBtn() { return '<a class="btn" href="' + TEL() + '">Позвонить <span class="mono" style="margin-left:8px">' + esc(D.contacts.phone) + "</span></a>"; }
+function cityCard(c, tag) {
+  var msk = !!c.moscow, cour = D.courier.filter(function (x) { return x.id === (msk ? "moscow" : "regions"); })[0], o = office(c.name);
+  var r = (msk ? D.resume.moscow : D.resume.regions).match(/^(\d+)\s+(.+)$/);
+  return '<div class="card">' + (tag || "") + "<h3>" + nb(c.name) + "</h3>" +
+    '<div class="facts"><div class="fact"><span>Последний день забора и&nbsp;выезд курьера</span><b>' + dateHtml(c.day, "декабря") + "</b></div>" +
+    '<div class="fact"><span>Забор возобновится</span><b>с&nbsp;' + dateHtml(r[1], r[2]) + "</b></div></div>" +
+    (cour ? '<p class="note">' + nb(cour.text) + "</p>" : "") +
+    (o ? officeBlock(o) : '<p class="label">Медицинского офиса Геномед в&nbsp;этом городе нет.</p>') +
+    (tag ? "" : '<p style="margin-top:14px">Укажите исследование во&nbsp;втором поле: так вы&nbsp;проверите, нет ли по&nbsp;нему особого срока.</p>') + "</div>";
+}
+function placeCard(p) {
+  var o = office(p.name);
+  return '<div class="card"><h3>' + nb(p.name) + '</h3><p class="note">' + nb(p.text) + "</p>" + (o ? officeBlock(o) : "") + "</div>";
+}
+// исследование из списков «с особыми сроками»
+function testCard(codes, name, g, city) {
+  var stop = g.tone === "stop";
+  return '<div class="card' + (stop ? " stop" : "") + '"><div class="codehead"><span class="mono">' + esc(codes) + "</span></div>" +
+    (name ? '<p style="font-weight:600;font-size:19px;line-height:1.35">' + nb(name) + "</p>" : "") +
+    (g.title ? '<p class="label' + (stop ? " stop" : "") + '">' + nb(g.title) + "</p>" : "") +
+    (g.dates ? '<div class="facts">' + g.dates.map(function (d) { return '<div class="fact"><span>' + nb(d[0]) + "</span><b>" + datePhrase(d[1]) + "</b></div>"; }).join("") + "</div>" : "") +
+    (g.note ? '<p class="note verdict"' + (g.title ? "" : ' style="margin-top:12px"') + ">" + nb(g.note) + "</p>" : "") +
+    (city ? '<p style="margin-top:12px">Общая дата по&nbsp;городу ' + nb(city.name) + " (" + city.day + "&nbsp;декабря) для&nbsp;этого исследования не&nbsp;действует.</p>" : "") +
+    (g.dates ? "" : callBtn()) + "</div>";
+}
+function find(q) {
+  var n = norm(q), out = [];
+  if (!n) return out;
+  PLACES.forEach(function (p) {
+    var best = 9;
+    p.keys.forEach(function (k) {
+      var s = k === n ? 0 : k.indexOf(n) === 0 ? 1 : (" " + k).indexOf(" " + n) >= 0 ? 2 : 9;
+      if (s < best) best = s;
+    });
+    if (best < 9) out.push({ p: p, s: best });
+  });
+  return out.sort(function (a, b) { return a.s - b.s || a.p.name.localeCompare(b.p.name, "ru"); });
+}
+// названия, которые набирают по-русски
+var RU = { "панорам": "panorama", "натер": "natera", "сигнатер": "signatera", "вистар": "vistara", "хорайзон": "horizon", "хоризон": "horizon",
+  "эмпауэр": "empower", "альтер": "altera", "фиш": "fish", "фаундейшн": "foundationone", "маммапринт": "mammaprint", "юджин": "ugene", "юджен": "ugene" };
+function findTest(q) {
+  var n = norm(q);
+  Object.keys(RU).forEach(function (k) { if (n.indexOf(k) === 0) n = RU[k]; });
+  if (n.length < 2) return null;
+  return ROWS.filter(function (r) { return (" " + r.key).indexOf(" " + n) >= 0; });
+}
+var S = { city: null, test: null }, SUGG = { city: [], test: [] };
+function onCity(raw) {
+  raw = raw.trim(); SUGG.city = []; S.city = null;
+  if (raw) {
+    var hits = find(raw);
+    if (!hits.length) S.city = { miss: raw };
+    else if (hits[0].s === 0 || hits.length === 1) S.city = hits[0].p;
+    else SUGG.city = hits.slice(0, 8).map(function (h) { return h.p; });
+  }
+  update();
+}
+function onTest(raw) {
+  raw = raw.trim(); SUGG.test = []; S.test = null;
+  var m = raw.match(/^\D{0,6}?(\d{1,5})\s*$/);
+  if (m) { var c = String(+m[1]); S.test = { code: c, hits: CODES[c] || null }; }
+  else if (raw) {
+    var rows = findTest(raw);
+    if (rows && !rows.length) S.test = { miss: raw };
+    else if (rows && rows.length === 1) S.test = { row: rows[0] };
+    else if (rows) SUGG.test = rows.slice(0, 8);
+  }
+  update();
+}
+function drawSugg() {
+  var c = $("citySugg"), t = $("testSugg");
+  c.hidden = !SUGG.city.length; t.hidden = !SUGG.test.length;
+  c.innerHTML = SUGG.city.map(function (p, i) {
+    return '<li><button type="button" data-k="city" data-i="' + i + '"><span>' + nb(p.name) + "</span>" + (p.city ? '<span class="mono">' + p.city.day + "&nbsp;дек.</span>" : "") + "</button></li>";
+  }).join("");
+  t.innerHTML = SUGG.test.map(function (r, i) {
+    return '<li><button type="button" data-k="test" data-i="' + i + '"><span><span class="mono">' + esc(r.codes) + "</span><br>" + nb(r.name) + "</span></button></li>";
+  }).join("");
+}
+function update() {
+  ["city", "test"].forEach(function (k) { $(k).parentNode.classList.toggle("has-v", !!$(k).value); });
+  var url = new URL(location.href);
+  ["city", "test"].forEach(function (k) { var v = $(k).value.trim(); if (v) url.searchParams.set(k, v); else url.searchParams.delete(k); });
+  url.searchParams.delete("q");
+  history.replaceState(null, "", url);
+  drawSugg();
+  var c = S.city, t = S.test, city = c && c.city, h = "";
+  try { if (c && c.name) localStorage.setItem("ng-city", c.name); else if (!$("city").value) localStorage.removeItem("ng-city"); } catch (e) { /* приватный режим: город просто не запомнится */ }
+  if (t && (t.row || t.hits)) {
+    h = t.row ? testCard(t.row.codes, t.row.name, t.row.g, city)
+      : t.hits.map(function (x) { return testCard(t.code, x.name, x.g, city); }).join("");
+  } else if (city) {
+    h = cityCard(city, t && t.code ? '<p class="tag">Код <span class="mono">' + esc(t.code) + "</span>&nbsp;— общий срок по&nbsp;городу</p>" : "");
+  } else if (c && c.place) {
+    h = placeCard(c.place);
+  } else if (c && c.miss) {
+    h = '<div class="card"><h3>«' + esc(c.miss) + "» нет в&nbsp;списке</h3><p>" + nb(D.notFound) + "</p>" + callBtn() + "</div>";
+  } else if (t && t.code) {
+    h = '<div class="card"><div class="codehead"><span class="mono">' + esc(t.code) + "</span></div>" +
+      "<p>Этого кода нет в&nbsp;списках с&nbsp;особыми сроками. Для него действует общий срок по&nbsp;городу. Укажите город в&nbsp;первом поле.</p></div>";
+  }
+  if (t && t.miss && !h) h = "";
+  if (t && t.miss) {
+    h = '<div class="card"><p>По&nbsp;названию «' + esc(t.miss) + "» в&nbsp;списках с&nbsp;особыми сроками ничего нет. Надёжнее проверить по&nbsp;коду исследования.</p></div>" + h;
+  }
+  $("res").innerHTML = h;
+}
+
+/* ---------- разделы ---------- */
+function build() {
+  $("lead").innerHTML = nb(D.lead);
+  $("updated").textContent = "Обновлено: " + D.updated;
+  $("urgentTitle").innerHTML = nb(D.urgent.title);
+  $("urgentText").innerHTML = nb(D.urgent.text);
+
+  var groups = "", loose = "";
+  D.codes.forEach(function (g) {
+    var n = 0;
+    g.rows.forEach(function (r) {
+      expand(r[0]).forEach(function (c) { (CODES[c] = CODES[c] || []).push({ g: g, name: r[1] }); n++; });
+      if (r[1]) ROWS.push({ codes: r[0], name: r[1], g: g, key: norm(r[1] + " " + (g.title || "")) });
+    });
+    if (!g.title) {
+      loose += "<p>" + nb(g.note).replace(/(\d+(?:–\d+)?)/g, '<span class="mono">$1</span>') + "</p>";
+      return;
+    }
+    groups += '<details class="grp' + (g.tone === "stop" ? " stop" : "") + '"><summary><h3>' + nb(g.title) + '</h3><span class="count">' + n + "&nbsp;" + plural(n, ["код", "кода", "кодов"]) +
+      '</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>' +
+      '<div class="body">' + (g.dates ? '<ul class="when">' + g.dates.map(function (d) { return "<li>" + nb(d[0]) + ": <b>" + nb(d[1]) + "</b></li>"; }).join("") + "</ul>" : "") +
+      (g.note ? "<p>" + nb(g.note) + "</p>" : "") + '<table class="codes"><tbody>' + g.rows.map(function (r) {
+        return "<tr><td>" + esc(r[0]).replace(/, /g, ",&#8203; ") + "</td><td>" + nb(r[1]) + "</td></tr>";
+      }).join("") + "</tbody></table></div></details>";
+  });
+  $("groups").innerHTML = groups;
+  $("loose").innerHTML = loose;
+
+  var O = D.offices;
+  $("officesNote").innerHTML = nb(O.note);
+  $("offHead").innerHTML = '<th scope="col">Город</th>' + O.columns.map(function (c) { return '<th scope="col">' + nb(c) + "</th>"; }).join("");
+  $("offBody").innerHTML = O.rows.map(function (r) {
+    return "<tr><td>" + nb(r.city) + "</td>" + r.cells.map(function (c, i) { return '<td data-label="' + esc(O.columns[i]) + '">' + cellHtml(c) + "</td>"; }).join("") + "</tr>";
+  }).join("");
+  $("officesAfter").innerHTML = nb(O.after);
+  $("genetics").innerHTML = nb(O.genetics);
+  $("pickupsTitle").innerHTML = nb(O.pickupsTitle);
+  $("pickups").innerHTML = O.pickups.map(function (p) { return '<li><span class="d">' + dayParts(p.date) + "</span><span>" + nb(p.text) + "</span></li>"; }).join("");
+  $("pickupsNote").innerHTML = nb(O.pickupsNote);
+
+  $("ways").innerHTML = D.courier.map(function (c) { return "<div><h3>" + nb(c.title) + "</h3><p>" + nb(c.text) + "</p></div>"; }).join("");
+  $("labTitle").innerHTML = nb(D.lab.title);
+  $("labText").innerHTML = nb(D.lab.text);
+
+  $("svcTitle").innerHTML = nb(D.clientService.title);
+  $("svc").innerHTML = D.clientService.rows.map(function (r) {
+    return "<div><dt>" + nb(r[0]) + "</dt><dd>" + nb(r[1]).replace(/(\d{1,2}:\d\d)/g, '<span class="mono">$1</span>') + "</dd></div>";
+  }).join("");
+
+  var by = {};
+  D.cities.forEach(function (c) { (by[c.day] = by[c.day] || []).push(c); });
+  var days = Object.keys(by).map(Number).sort(function (a, b) { return a - b; });
+  $("citiesLead").innerHTML = nb("Число декабря, когда курьер в последний раз заберёт материал из клиники. Забор возобновится: в Москве и Московской области — с " +
+    D.resume.moscow + ", в остальных регионах — с " + D.resume.regions + ". " + D.notFound);
+  $("allLabel").textContent = "Все населённые пункты (" + D.cities.length + ")";
+  $("bydate").innerHTML = days.map(function (d) {
+    return '<div><h3>' + dateHtml(d, "декабря") + "</h3><p>" + by[d].map(function (c) { return nb(c.name); }).join(", ") + "</p></div>";
+  }).join("");
+
+  var C = D.contacts, tel = "tel:" + C.phone.replace(/[^\d+]/g, "");
+  $("topTel").textContent = $("fTelText").textContent = C.phone;
+  $("topTel").href = $("fTel").href = tel;
+  $("fMail").href = "mailto:" + C.email; $("fMailText").textContent = C.email;
+  $("fSite").href = "https://" + C.site.replace(/^www\./, ""); $("fSiteText").textContent = C.site;
+
+  D.cities.forEach(function (c) { PLACES.push({ name: c.name, city: c, keys: [norm(c.name)].concat((c.aliases || []).map(norm)) }); });
+  D.places.forEach(function (p) { PLACES.push({ name: p.name, place: p, keys: [norm(p.name)].concat((p.aliases || []).map(norm)) }); });
+  $("content").hidden = false;
+}
+
+/* ---------- запуск ---------- */
+fetch("data.json?t=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(function (data) {
+    D = data; build();
+    var ph = { city: "Например, Казань", test: "Например, 785 или НИПТ" }, on = { city: onCity, test: onTest };
+    ["city", "test"].forEach(function (k) {
+      var el = $(k);
+      el.disabled = false; el.placeholder = ph[k];
+      el.addEventListener("input", function () { on[k](el.value); });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (SUGG[k].length) pick(k, 0);
+          el.blur();
+        }
+        if (e.key === "Escape") { el.value = ""; on[k](""); }
+      });
+      el.parentNode.querySelector(".clear").addEventListener("click", function () { el.value = ""; on[k](""); el.focus(); });
+    });
+    $("search").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-k]"); if (b) pick(b.dataset.k, +b.dataset.i);
+    });
+    var u = new URL(location.href).searchParams;
+    var saved = null;
+    try { saved = localStorage.getItem("ng-city"); } catch (e) { /* приватный режим */ }
+    var c0 = u.get("city") || saved;
+    if (c0) { $("city").value = c0; onCity(c0); }
+    if (u.get("test")) { $("test").value = u.get("test"); onTest(u.get("test")); }
+  })
+  .catch(function (e) {
+    $("updated").hidden = true;
+    $("res").innerHTML = '<p class="err">Не удалось загрузить график (' + esc(e.message) + '). Обновите страницу. Если не помогает, позвоните: <a href="tel:+78003334538" style="color:inherit">+7&nbsp;800&nbsp;333-45-38</a>.</p>';
+    console.error(e);
+  });
+function pick(k, i) {
+  var x = SUGG[k][i];
+  if (k === "city") { $("city").value = x.name; S.city = x; SUGG.city = []; }
+  else { $("test").value = x.codes; S.test = { row: x }; SUGG.test = []; }
+  update();
+}
+</script>
+</body>
+</html>
