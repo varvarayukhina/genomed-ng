@@ -438,7 +438,7 @@ function placeCard(p) {
 // срок строки: поля строки (третий элемент) поверх полей группы
 function whenOf(g, r) {
   var x = r[2] || {};
-  return { last: x.last || g.last, resume: x.resume || g.resume };
+  return { last: x.last || g.last, resume: x.resume || g.resume, note: x.note };
 }
 function whenText(w) {
   return "Последний день забора: <b>" + w.last + "&nbsp;декабря</b>. Приём возобновится: <b>" + (w.resume ? nb(w.resume) : "уточните у&nbsp;менеджера") + "</b>.";
@@ -451,6 +451,7 @@ function groupWhen(g) {
 }
 function rowWhen(g, r) {
   var x = r[2] || {}, w = whenOf(g, r);
+  if (x.note) return nb(x.note);
   if (!g.last) return x.last ? whenText(w) : "";
   if (!perRowResume(g)) return "";
   return "Приём возобновится: <b>" + (x.resume ? nb(x.resume) : "уточните у&nbsp;менеджера") + "</b>.";
@@ -467,8 +468,8 @@ function testCard(codes, name, g, w, city) {
   return '<div class="card' + (stop ? " stop" : "") + '"><div class="codehead"><span class="mono">' + esc(codes) + "</span></div>" +
     (name ? '<p style="font-weight:600;font-size:19px;line-height:1.35">' + nb(name) + "</p>" : "") +
     (g.title ? '<p class="label' + (stop ? " stop" : "") + '">' + nb(g.title) + "</p>" : "") + h +
-    (g.note ? '<p class="note" style="margin-top:12px">' + nb(g.note) + "</p>" : "") +
-    (w.last && w.resume ? "" : callBtn()) + "</div>";
+    (w.note ? '<p class="note verdict" style="margin-top:12px">' + nb(w.note) + "</p>" : g.note ? '<p class="note" style="margin-top:12px">' + nb(g.note) + "</p>" : "") +
+    (w.last && w.resume || w.note ? "" : callBtn()) + "</div>";
 }
 function find(q) {
   var n = norm(q), out = [];
