@@ -1,5 +1,5 @@
 {
-  "updated": "18 декабря 2026, 13:21 мск",
+  "updated": "18 декабря 2026, 16:26 мск",
   "lead": "Для НИПТ, ПГТ и других исследований последний день забора — дата последнего выезда курьера в вашем городе. У исследований из списков ниже свой последний день забора.",
   "urgent": {
     "title": "Срочные исследования в праздники",
@@ -345,16 +345,17 @@
       "title": "Исследования FoundationOne",
       "note": "Доставку пустых транспортировочных наборов согласуйте с менеджером.",
       "rows": [
-        ["1767", "FoundationOne CDx", {"last": 19}],
-        ["1768", "FoundationOne Heme", {"last": 19}],
-        ["1769", "FoundationOne Liquid", {"last": 18}],
-        ["3227", "FoundationOne Monitor", {"last": 19}],
-        ["3228", "FoundationOne RNA - дополнение к исследованию FoundationOne CDx (код 1767)", {"last": 19}],
-        ["3229", "ИГХ исследование CLDN18 - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)", {"last": 19}],
-        ["3230", "ИГХ исследование FOLR1 - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)", {"last": 19}],
-        ["3231", "ИГХ исследование MET - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)", {"last": 19}],
-        ["3232", "ИГХ исследование PTEN - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)", {"last": 19}]
+        ["1767", "FoundationOne CDx"],
+        ["1768", "FoundationOne Heme"],
+        ["1769", "FoundationOne Liquid"],
+        ["3227", "FoundationOne Monitor"],
+        ["3228", "FoundationOne RNA - дополнение к исследованию FoundationOne CDx (код 1767)"],
+        ["3229", "ИГХ исследование CLDN18 - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)"],
+        ["3230", "ИГХ исследование FOLR1 - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)"],
+        ["3231", "ИГХ исследование MET - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)"],
+        ["3232", "ИГХ исследование PTEN - дополнение к исследованиям FoundationOne CDx (код 1767) или FoundationOne Heme (код 1768)"]
       ],
+      "last": 19,
       "resume": "11 января"
     },
     {
